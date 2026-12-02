@@ -41,10 +41,10 @@ it('stores four separately identifiable processing states for a standalone ventu
 
     $submission = FormSubmission::query()->where('form_type', 'venture_architecture_request')->latest('id')->firstOrFail();
 
-    expect($submission->request_status)->toBe('RECEIVED');
-    expect($submission->engagement_authorization)->toBe('NOT_VERIFIED');
-    expect($submission->diagnostic_authorization)->toBe('NOT_APPLICABLE');
-    expect($submission->processing_delivery_status)->toBe('NOT_STARTED');
+    expect($submission->data['request_status'])->toBe('RECEIVED');
+    expect($submission->data['engagement_authorization'])->toBe('NOT_VERIFIED');
+    expect($submission->data['diagnostic_authorization'])->toBe('NOT_APPLICABLE');
+    expect($submission->data['processing_delivery_status'])->toBe('NOT_STARTED');
 });
 
 it('stores NOT_VERIFIED diagnostic authorization for a diagnostic-led venture architecture request', function () {
@@ -70,13 +70,13 @@ it('stores NOT_VERIFIED diagnostic authorization for a diagnostic-led venture ar
         ->latest('id')
         ->firstOrFail();
 
-    expect($submission->request_status)->toBe('RECEIVED');
-    expect($submission->engagement_authorization)->toBe('NOT_VERIFIED');
-    expect($submission->diagnostic_authorization)->toBe('NOT_VERIFIED');
-    expect($submission->processing_delivery_status)->toBe('NOT_STARTED');
+    expect($submission->data['request_status'])->toBe('RECEIVED');
+    expect($submission->data['engagement_authorization'])->toBe('NOT_VERIFIED');
+    expect($submission->data['diagnostic_authorization'])->toBe('NOT_VERIFIED');
+    expect($submission->data['processing_delivery_status'])->toBe('NOT_STARTED');
 });
 
-it('stores each processing state in its own database column, not combined into one status field', function () {
+it('stores each processing state in the submission data payload, not combined into one status field', function () {
     // Arrange
     Mail::fake();
     $payload = validVentureArchitecturePayload();
@@ -90,23 +90,22 @@ it('stores each processing state in its own database column, not combined into o
     // Assert
     $submission = FormSubmission::query()->latest('id')->firstOrFail();
 
-    $columns = [
+    $states = [
         'request_status',
         'engagement_authorization',
         'diagnostic_authorization',
         'processing_delivery_status',
     ];
 
-    foreach ($columns as $column) {
-        expect($submission->{$column})->not->toBeNull();
+    foreach ($states as $state) {
+        expect($submission->data[$state])->not->toBeNull();
     }
 
-    expect($submission->request_status)->not->toBe($submission->engagement_authorization);
-    expect($submission->engagement_authorization)->not->toBe($submission->diagnostic_authorization);
-    expect($submission->diagnostic_authorization)->not->toBe($submission->processing_delivery_status);
+    expect($submission->data['request_status'])->not->toBe($submission->data['engagement_authorization']);
+    expect($submission->data['engagement_authorization'])->not->toBe($submission->data['diagnostic_authorization']);
+    expect($submission->data['diagnostic_authorization'])->not->toBe($submission->data['processing_delivery_status']);
 
-    $this->assertDatabaseHas('form_submissions', [
-        'form_type' => 'venture_architecture_request',
+    expect($submission->data)->toMatchArray([
         'request_status' => 'RECEIVED',
         'engagement_authorization' => 'NOT_VERIFIED',
         'diagnostic_authorization' => 'NOT_APPLICABLE',

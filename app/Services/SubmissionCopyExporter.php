@@ -41,7 +41,7 @@ class SubmissionCopyExporter
 
         $lines = $this->header(
             service: $schema['service'],
-            reference: $submission->submission_reference ?: $submission->reference,
+            reference: $data['submission_reference'] ?? $submission->reference,
             caseReference: $submission->case_reference,
             submittedAt: $submission->created_at,
             status: $submission->status,
@@ -141,8 +141,8 @@ class SubmissionCopyExporter
             return [];
         }
 
-        $authority = $submission->authority_to_submit;
-        $authorityAt = $submission->authority_to_submit_at;
+        $authority = $data['authority_to_submit'] ?? null;
+        $authorityAt = $data['authority_to_submit_at'] ?? null;
 
         if ($authority === true) {
             $authorityText = 'Yes'.($authorityAt ? ' ('.$this->dateTime($authorityAt).')' : '');
@@ -152,9 +152,8 @@ class SubmissionCopyExporter
             $authorityText = 'NOT PROVIDED';
         }
 
-        $diagnosticAuthorization = $submission->diagnostic_authorization
-            ?: ($data['diagnostic_authorization'] ?? null);
-        $diagnosticReference = $submission->diagnostic_reference ?: ($data['diagnostic_reference'] ?? null);
+        $diagnosticAuthorization = $data['diagnostic_authorization'] ?? null;
+        $diagnosticReference = $data['diagnostic_reference'] ?? null;
 
         $diagnosticText = match (true) {
             $diagnosticAuthorization === 'NOT_APPLICABLE' => 'NOT APPLICABLE',
@@ -163,10 +162,10 @@ class SubmissionCopyExporter
         };
 
         return [
-            $this->line('Request Status', $this->value($submission->request_status ?? ($data['request_status'] ?? null), 'UNKNOWN')),
-            $this->line('Engagement Authorization', $this->status($submission->engagement_authorization ?? ($data['engagement_authorization'] ?? null), 'NOT VERIFIED')),
+            $this->line('Request Status', $this->value($data['request_status'] ?? null, 'UNKNOWN')),
+            $this->line('Engagement Authorization', $this->status($data['engagement_authorization'] ?? null, 'NOT VERIFIED')),
             $this->line('Diagnostic Architecture Authorization', $diagnosticText),
-            $this->line('Document / Delivery Status', $this->value($submission->processing_delivery_status ?? ($data['processing_delivery_status'] ?? null), 'NONE')),
+            $this->line('Document / Delivery Status', $this->value($data['processing_delivery_status'] ?? null, 'NONE')),
             $this->line('Authority to Submit Declaration', $authorityText),
         ];
     }
@@ -565,7 +564,7 @@ class SubmissionCopyExporter
     {
         $lines = $this->header(
             service: FormSubmission::labelFor($submission->form_type),
-            reference: $submission->submission_reference ?: $submission->reference,
+            reference: ($submission->data['submission_reference'] ?? null) ?: $submission->reference,
             caseReference: $submission->case_reference,
             submittedAt: $submission->created_at,
             status: $submission->status,

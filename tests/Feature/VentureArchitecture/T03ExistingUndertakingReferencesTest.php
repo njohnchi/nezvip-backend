@@ -60,7 +60,7 @@ it('retains the original case reference and generates a new submission reference
 
     $submission = FormSubmission::query()->where('form_type', 'venture_architecture_request')->latest('id')->firstOrFail();
     expect($submission->case_reference)->toBe($originalCaseReference);
-    expect($submission->submission_reference)->not->toBe($originalSubmissionReference);
+    expect($submission->data['submission_reference'])->not->toBe($originalSubmissionReference);
 });
 
 it('does not retain a supplied case reference without a valid continuation token', function () {

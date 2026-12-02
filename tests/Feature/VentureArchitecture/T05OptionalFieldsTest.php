@@ -96,7 +96,7 @@ it('succeeds without optional fields (never compulsory for standalone request)',
     expect($submission->data['supporting_documents_links'])->toBeNull();
 });
 
-it('asserts optional fields are nullable in the database', function () {
+it('asserts optional fields are nullable in the submission payload', function () {
     // Arrange
     Mail::fake();
 

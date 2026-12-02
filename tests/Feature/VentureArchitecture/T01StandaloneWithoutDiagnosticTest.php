@@ -37,12 +37,11 @@ it('accepts a standalone venture architecture request without a diagnostic refer
     expect($submission->form_type)->toBe('venture_architecture_request');
     expect($submission->reference)->toStartWith('VA-');
     expect($submission->case_reference)->toStartWith('CASE-');
-    expect($submission->submission_reference)->toStartWith('VA-');
-    expect($submission->diagnostic_reference)->toBeNull();
+    expect($submission->data['submission_reference'])->toStartWith('VA-');
     expect($submission->data['diagnostic_reference'])->toBeNull();
-    expect($submission->architecture_entry_path)->toBe('STANDALONE');
-    expect($submission->diagnostic_authorization)->toBe('NOT_APPLICABLE');
-    expect($submission->request_status)->toBe('RECEIVED');
+    expect($submission->data['architecture_entry_path'])->toBe('STANDALONE');
+    expect($submission->data['diagnostic_authorization'])->toBe('NOT_APPLICABLE');
+    expect($submission->data['request_status'])->toBe('RECEIVED');
 });
 
 it('rejects a standalone venture architecture request missing required fields', function () {

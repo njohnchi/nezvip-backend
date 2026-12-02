@@ -45,7 +45,7 @@ it('accepts a standalone venture architecture request without a diagnostic refer
     expect($submission->form_type)->toBe('venture_architecture_request');
     expect($submission->reference)->toStartWith('VA-');
     expect($submission->data['diagnostic_reference'])->toBe('');
-    expect($submission->diagnostic_authorization)->toBe('NOT_APPLICABLE');
+    expect($submission->data['diagnostic_authorization'])->toBe('NOT_APPLICABLE');
 
     Mail::assertQueued(\App\Mail\TemplateAcknowledgementMail::class);
 });
@@ -69,7 +69,7 @@ it('accepts a diagnostic-led venture architecture request with a valid diagnosti
 
     $submission = FormSubmission::query()->latest('id')->firstOrFail();
     expect($submission->data['diagnostic_reference'])->toBe('VD-000001');
-    expect($submission->diagnostic_authorization)->toBe('NOT_VERIFIED');
+    expect($submission->data['diagnostic_authorization'])->toBe('NOT_VERIFIED');
 
     Mail::assertQueued(\App\Mail\TemplateAcknowledgementMail::class);
 });

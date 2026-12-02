@@ -39,7 +39,7 @@ it('generates a new case reference and submission reference for a new undertakin
     $submission = FormSubmission::query()->latest('id')->firstOrFail();
     expect($submission->case_reference)->not->toBeNull()
         ->toStartWith('CASE-');
-    expect($submission->submission_reference)->not->toBeNull()
+    expect($submission->data['submission_reference'])->not->toBeNull()
         ->toStartWith('VA-');
 });
 

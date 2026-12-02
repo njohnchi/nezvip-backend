@@ -31,15 +31,15 @@ it('exposes all Section 9 Copy Submission Data fields for a diagnostic-led submi
         'form_type' => 'venture_architecture_request',
         'status' => 'pending',
         'case_reference' => 'CASE-000100',
-        'data' => diagnosticLedArchitecturePayload(),
-        'request_status' => 'RECEIVED',
-        'engagement_authorization' => 'NOT_VERIFIED',
-        'diagnostic_authorization' => 'NOT_VERIFIED',
-        'processing_delivery_status' => 'NOT_STARTED',
-        'authority_to_submit_at' => now(),
+        'data' => diagnosticLedArchitecturePayload([
+            'authority_to_submit_at' => now()->toIso8601String(),
+            'submission_reference' => 'VA-000100',
+            'request_status' => 'RECEIVED',
+            'engagement_authorization' => 'NOT_VERIFIED',
+            'diagnostic_authorization' => 'NOT_VERIFIED',
+            'processing_delivery_status' => 'NOT_STARTED',
+        ]),
     ]);
-    $submission->submission_reference = 'VA-000100';
-    $submission->save();
 
     $this->withoutVite();
 
@@ -111,14 +111,13 @@ it('exposes diagnostic authorization state as NOT_APPLICABLE when diagnostic ref
         'case_reference' => 'CASE-000200',
         'data' => diagnosticLedArchitecturePayload([
             'diagnostic_reference' => null,
+            'submission_reference' => 'VA-000200',
+            'request_status' => 'RECEIVED',
+            'engagement_authorization' => 'NOT_VERIFIED',
+            'diagnostic_authorization' => 'NOT_APPLICABLE',
+            'processing_delivery_status' => 'NOT_STARTED',
         ]),
-        'request_status' => 'RECEIVED',
-        'engagement_authorization' => 'NOT_VERIFIED',
-        'diagnostic_authorization' => 'NOT_APPLICABLE',
-        'processing_delivery_status' => 'NOT_STARTED',
     ]);
-    $submission->submission_reference = 'VA-000200';
-    $submission->save();
 
     $this->withoutVite();
 

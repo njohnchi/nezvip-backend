@@ -27,16 +27,14 @@ it('exports standalone submission data matching Section 9 spec format', function
             'supporting_documents_links' => ['https://example.com/deck'],
             'diagnostic_reference' => null,
             'authority_to_submit' => true,
+            'authority_to_submit_at' => now()->toIso8601String(),
+            'submission_reference' => 'VA-000100',
+            'request_status' => 'RECEIVED',
+            'engagement_authorization' => 'NOT_VERIFIED',
+            'diagnostic_authorization' => 'NOT_APPLICABLE',
+            'processing_delivery_status' => 'NOT_STARTED',
         ],
-        'request_status' => 'RECEIVED',
-        'engagement_authorization' => 'NOT_VERIFIED',
-        'diagnostic_authorization' => 'NOT_APPLICABLE',
-        'processing_delivery_status' => 'NOT_STARTED',
-        'authority_to_submit' => true,
-        'authority_to_submit_at' => now(),
     ]);
-
-    $submission->update(['submission_reference' => 'VA-000100']);
 
     // Act: fetch the admin submission show endpoint
     $this->withoutVite();
@@ -110,12 +108,12 @@ it('shows NOT PROVIDED / NOT APPLICABLE for missing optional fields in standalon
             // Optional fields intentionally omitted:
             // organization, known_constraints_requirements, notes,
             // supporting_documents_links, diagnostic_reference
+            'submission_reference' => 'VA-000200',
+            'request_status' => 'RECEIVED',
+            'engagement_authorization' => 'NOT_VERIFIED',
+            'diagnostic_authorization' => 'NOT_APPLICABLE',
+            'processing_delivery_status' => 'NOT_STARTED',
         ],
-        'request_status' => 'RECEIVED',
-        'engagement_authorization' => 'NOT_VERIFIED',
-        'diagnostic_authorization' => 'NOT_APPLICABLE',
-        'processing_delivery_status' => 'NOT_STARTED',
-        'authority_to_submit' => true,
     ]);
 
     // Act: fetch the admin submission show endpoint

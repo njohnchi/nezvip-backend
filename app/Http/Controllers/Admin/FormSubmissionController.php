@@ -76,20 +76,35 @@ class FormSubmissionController extends Controller
                 'diagnostic_reference' => null,
                 'notes' => null,
                 'authority_to_submit' => null,
+                'authority_to_submit_at' => null,
+                'submission_reference' => null,
+                'request_status' => null,
+                'engagement_authorization' => null,
+                'diagnostic_authorization' => null,
+                'processing_delivery_status' => null,
             ], $submissionData);
         }
 
+        $submissionReference = ($submissionData['submission_reference'] ?? null) ?: $submission->reference;
+
         $submissionPayload = array_merge($submission->toArray(), [
             'data' => $submissionData,
+            'submission_reference' => $submissionReference,
+            'request_status' => $submissionData['request_status'] ?? null,
+            'engagement_authorization' => $submissionData['engagement_authorization'] ?? null,
+            'diagnostic_authorization' => $submissionData['diagnostic_authorization'] ?? null,
+            'processing_delivery_status' => $submissionData['processing_delivery_status'] ?? null,
+            'authority_to_submit' => $submissionData['authority_to_submit'] ?? null,
+            'authority_to_submit_at' => $submissionData['authority_to_submit_at'] ?? null,
         ]);
 
         return inertia('admin/submissions/Show', [
             'submission' => $submissionPayload,
-            'submission_reference' => $submission->submission_reference ?: $submission->reference,
-            'request_status' => $submission->request_status ?? ($submissionData['request_status'] ?? null),
-            'engagement_authorization' => $submission->engagement_authorization ?? ($submissionData['engagement_authorization'] ?? null),
-            'diagnostic_authorization' => $submission->diagnostic_authorization ?? ($submissionData['diagnostic_authorization'] ?? null),
-            'processing_delivery_status' => $submission->processing_delivery_status ?? ($submissionData['processing_delivery_status'] ?? null),
+            'submission_reference' => $submissionReference,
+            'request_status' => $submissionData['request_status'] ?? null,
+            'engagement_authorization' => $submissionData['engagement_authorization'] ?? null,
+            'diagnostic_authorization' => $submissionData['diagnostic_authorization'] ?? null,
+            'processing_delivery_status' => $submissionData['processing_delivery_status'] ?? null,
             'copy_text' => $this->copyExporter->forFormSubmission($submission, $related, $contradictions),
             'related' => $related,
             'contradictions' => $contradictions,
