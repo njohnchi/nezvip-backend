@@ -219,8 +219,13 @@ it('accepts the remaining engagement intake forms with their reference prefixes'
         ],
         'venture_architecture_request' => [
             'data.full_name' => 'Founder Name', 'data.email' => 'founder@example.com',
-            'data.architecture_type' => 'full-architecture', 'data.undertaking_context' => 'Late stage.',
+            'data.undertaking_name' => 'Pilot Venture',
+            'data.architecture_entry_path' => 'STANDALONE',
+            'data.architecture_request_type' => 'FULL_MASTER',
+            'data.undertaking_context' => 'Late stage.',
             'data.scope_description' => 'Complete design work.',
+            'data.expected_architecture_outcome' => 'Target operating model.',
+            'data.authority_to_submit' => true,
         ],
         'program_brief_request' => [
             'data.full_name' => 'Founder Name', 'data.email' => 'founder@example.com',

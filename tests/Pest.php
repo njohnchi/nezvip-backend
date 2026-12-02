@@ -110,3 +110,61 @@ function ventureDiagnosticPayload(array $overrides = []): array
         'reviewed_by' => null,
     ], $overrides);
 }
+
+/**
+ * Build a valid venture diagnostic API payload for tests.
+ *
+ * @return array<string, mixed>
+ */
+function ventureDiagnosticApiPayload(): array
+{
+    return [
+        'intake_type' => 'founder',
+        'full_name' => 'Founding Team',
+        'email' => 'founder@example.com',
+        'location' => 'Lagos, Nigeria',
+        'organization_name' => 'NezVIP Labs',
+        'organization_type' => 'Startup',
+        'role_title' => 'Founder',
+        'venture_name' => 'Pilot Venture',
+        'industry_category' => 'Technology',
+        'venture_description' => 'Testing diagnostic payload.',
+        'what_is_sold' => 'Software subscriptions',
+        'primary_customer_type' => 'SMB',
+        'core_value_proposition' => 'Operational intelligence.',
+        'revenue_model' => 'Subscription',
+        'pricing_logic' => 'Tiered model',
+        'payment_flow' => 'Online monthly payments',
+        'revenue_risk_carrier' => 'The business',
+        'delivery_process' => 'Delivered through a web app',
+        'who_performs_work' => 'Internal team',
+        'operational_dependencies' => 'Cloud infrastructure',
+        'scale_bottleneck' => 'Reviewer bandwidth',
+        'claimed_bottlenecks' => 'Customer acquisition',
+        'assets_ip_licenses' => 'Trademark',
+        'competitive_positioning' => 'Focused African market coverage',
+        'growth_mechanism' => 'Content and partnerships',
+        'founder_role' => 'Leads execution and strategy',
+        'replaceability_assumptions' => 'Process documentation in progress',
+        'customer_awareness' => 'Customers understand key outcomes',
+        'demand_origin' => 'Inbound referrals',
+        'demand_responsibility' => 'Commercial team',
+        'demand_ownership' => 'Sales function',
+        'underperformance_impact' => 'Revenue slowdown',
+        'new_seller_benefits' => 'Clear positioning',
+        'demand_dynamics' => 'Demand tracks founder content',
+        'capital_intensity' => 'Moderate',
+        'regulatory_constraints' => 'Standard compliance',
+        'known_risks' => 'Execution risk',
+        'additional_context' => 'None',
+        'known_unknowns' => 'CAC variance',
+        'declared_exclusions' => 'No trade secrets included',
+        'budget_range' => '10,000-25,000 USD',
+        'timeline' => '6 weeks',
+        'proof_links' => ['https://example.com/deck'],
+        'sensitive_info_warning' => false,
+        'consent_packet_only' => true,
+        'consent_no_trade_secrets' => true,
+        'consent_diagnosis_outcomes' => true,
+    ];
+}
