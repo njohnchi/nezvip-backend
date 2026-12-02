@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FormSubmission;
 use App\Services\CaseDiscoveryService;
 use App\Services\ReusableFieldMapper;
+use App\Services\SubmissionCopyExporter;
 use Illuminate\Http\Request;
 
 class FormSubmissionController extends Controller
@@ -13,6 +14,7 @@ class FormSubmissionController extends Controller
     public function __construct(
         public CaseDiscoveryService $caseDiscoveryService,
         public ReusableFieldMapper $reusableFieldMapper,
+        public SubmissionCopyExporter $copyExporter,
     ) {}
 
     public function index(Request $request)
@@ -54,14 +56,43 @@ class FormSubmissionController extends Controller
     {
         $submission->load('reviewer');
 
+        $related = $submission->case_reference
+            ? $this->caseDiscoveryService->relatedRecords($submission->case_reference, excludeSubmissionId: $submission->id)
+            : [];
+
+        $contradictions = $submission->case_reference
+            ? $this->reusableFieldMapper->contradictionsForCaseReference($submission->case_reference)
+            : [];
+
+        $submissionData = (array) ($submission->data ?? []);
+
+        // Ensure the admin payload exposes every Venture Architecture field so
+        // the copy export can render NOT PROVIDED for omitted optional values.
+        if ($submission->form_type === 'venture_architecture_request') {
+            $submissionData = array_merge([
+                'organization' => null,
+                'known_constraints_requirements' => null,
+                'supporting_documents_links' => null,
+                'diagnostic_reference' => null,
+                'notes' => null,
+                'authority_to_submit' => null,
+            ], $submissionData);
+        }
+
+        $submissionPayload = array_merge($submission->toArray(), [
+            'data' => $submissionData,
+        ]);
+
         return inertia('admin/submissions/Show', [
-            'submission' => $submission,
-            'related' => $submission->case_reference
-                ? $this->caseDiscoveryService->relatedRecords($submission->case_reference, excludeSubmissionId: $submission->id)
-                : [],
-            'contradictions' => $submission->case_reference
-                ? $this->reusableFieldMapper->contradictionsForCaseReference($submission->case_reference)
-                : [],
+            'submission' => $submissionPayload,
+            'submission_reference' => $submission->submission_reference ?: $submission->reference,
+            'request_status' => $submission->request_status ?? ($submissionData['request_status'] ?? null),
+            'engagement_authorization' => $submission->engagement_authorization ?? ($submissionData['engagement_authorization'] ?? null),
+            'diagnostic_authorization' => $submission->diagnostic_authorization ?? ($submissionData['diagnostic_authorization'] ?? null),
+            'processing_delivery_status' => $submission->processing_delivery_status ?? ($submissionData['processing_delivery_status'] ?? null),
+            'copy_text' => $this->copyExporter->forFormSubmission($submission, $related, $contradictions),
+            'related' => $related,
+            'contradictions' => $contradictions,
         ]);
     }
 

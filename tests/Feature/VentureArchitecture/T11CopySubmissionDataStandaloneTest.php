@@ -47,36 +47,36 @@ it('exports standalone submission data matching Section 9 spec format', function
     // Assert: Section 9 spec format — identifiers
     $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page
         ->component('admin/submissions/Show')
-        ->has('submission_reference', 'VA-000100')
-        ->has('submission.case_reference', 'CASE-000100')
+        ->where('submission_reference', 'VA-000100')
+        ->where('submission.case_reference', 'CASE-000100')
         ->has('submission.created_at')
-        ->has('submission.request_status', 'RECEIVED')
+        ->where('submission.request_status', 'RECEIVED')
     );
 
     // Assert: Section 9 spec format — field labels and submitted values
     $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page
-        ->has('submission.data.full_name', 'Jane Founder')
-        ->has('submission.data.email', 'jane@example.com')
-        ->has('submission.data.organization', 'NezVIP Labs')
-        ->has('submission.data.undertaking_name', 'Alpha Architecture')
-        ->has('submission.data.case_linkage_status', 'VERIFIED')
-        ->has('submission.data.architecture_entry_path', 'STANDALONE')
-        ->has('submission.data.architecture_request_type', 'FULL_MASTER')
+        ->where('submission.data.full_name', 'Jane Founder')
+        ->where('submission.data.email', 'jane@example.com')
+        ->where('submission.data.organization', 'NezVIP Labs')
+        ->where('submission.data.undertaking_name', 'Alpha Architecture')
+        ->where('submission.data.case_linkage_status', 'VERIFIED')
+        ->where('submission.data.architecture_entry_path', 'STANDALONE')
+        ->where('submission.data.architecture_request_type', 'FULL_MASTER')
         ->has('submission.data.undertaking_context')
         ->has('submission.data.scope_description')
         ->has('submission.data.expected_architecture_outcome')
         ->has('submission.data.known_constraints_requirements')
         ->has('submission.data.notes')
         ->has('submission.data.supporting_documents_links')
-        ->has('submission.data.authority_to_submit', true)
+        ->where('submission.data.authority_to_submit', true)
         ->has('submission.authority_to_submit_at')
     );
 
     // Assert: Section 9 spec format — current processing states
     $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page
-        ->has('submission.engagement_authorization', 'NOT_VERIFIED')
-        ->has('submission.diagnostic_authorization', 'NOT_APPLICABLE')
-        ->has('submission.processing_delivery_status', 'NOT_STARTED')
+        ->where('submission.engagement_authorization', 'NOT_VERIFIED')
+        ->where('submission.diagnostic_authorization', 'NOT_APPLICABLE')
+        ->where('submission.processing_delivery_status', 'NOT_STARTED')
     );
 
     // Assert: stable field IDs in export (Section 9 requirement)
@@ -127,13 +127,13 @@ it('shows NOT PROVIDED / NOT APPLICABLE for missing optional fields in standalon
     // Assert: missing optional fields are null (client renders as NOT PROVIDED / NOT APPLICABLE)
     $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page
         ->component('admin/submissions/Show')
-        ->has('submission.data.organization', null)
-        ->has('submission.data.known_constraints_requirements', null)
-        ->has('submission.data.notes', null)
-        ->has('submission.data.supporting_documents_links', null)
-        ->has('submission.data.diagnostic_reference', null)
-        ->has('submission.diagnostic_authorization', 'NOT_APPLICABLE')
-        ->has('submission.engagement_authorization', 'NOT_VERIFIED')
-        ->has('submission.processing_delivery_status', 'NOT_STARTED')
+        ->where('submission.data.organization', null)
+        ->where('submission.data.known_constraints_requirements', null)
+        ->where('submission.data.notes', null)
+        ->where('submission.data.supporting_documents_links', null)
+        ->where('submission.data.diagnostic_reference', null)
+        ->where('submission.diagnostic_authorization', 'NOT_APPLICABLE')
+        ->where('submission.engagement_authorization', 'NOT_VERIFIED')
+        ->where('submission.processing_delivery_status', 'NOT_STARTED')
     );
 });

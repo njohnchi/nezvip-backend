@@ -23,15 +23,12 @@ return new class extends Migration
         Schema::table($table, function (Blueprint $tableBlueprint) {
             $tableBlueprint->string('case_reference')->nullable();
             $tableBlueprint->boolean('operator_assisted')->default(false);
-
-            $tableBlueprint->index('case_reference');
         });
     }
 
     private function removeFields(string $table): void
     {
         Schema::table($table, function (Blueprint $tableBlueprint) {
-            $tableBlueprint->dropIndex(['case_reference']);
             $tableBlueprint->dropColumn(['case_reference', 'operator_assisted']);
         });
     }

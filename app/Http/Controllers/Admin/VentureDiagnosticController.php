@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\VentureDiagnostic;
 use App\Services\CaseDiscoveryService;
 use App\Services\ReusableFieldMapper;
+use App\Services\SubmissionCopyExporter;
 use Illuminate\Http\Request;
 
 class VentureDiagnosticController extends Controller
@@ -13,6 +14,7 @@ class VentureDiagnosticController extends Controller
     public function __construct(
         public CaseDiscoveryService $caseDiscoveryService,
         public ReusableFieldMapper $reusableFieldMapper,
+        public SubmissionCopyExporter $copyExporter,
     ) {}
 
     public function index()
@@ -37,14 +39,19 @@ class VentureDiagnosticController extends Controller
     {
         $diagnostic->load('reviewer');
 
+        $related = $diagnostic->case_reference
+            ? $this->caseDiscoveryService->relatedRecords($diagnostic->case_reference, excludeDiagnosticId: $diagnostic->id)
+            : [];
+
+        $contradictions = $diagnostic->case_reference
+            ? $this->reusableFieldMapper->contradictionsForCaseReference($diagnostic->case_reference)
+            : [];
+
         return inertia('admin/diagnostics/Show', [
             'diagnostic' => $diagnostic,
-            'related' => $diagnostic->case_reference
-                ? $this->caseDiscoveryService->relatedRecords($diagnostic->case_reference, excludeDiagnosticId: $diagnostic->id)
-                : [],
-            'contradictions' => $diagnostic->case_reference
-                ? $this->reusableFieldMapper->contradictionsForCaseReference($diagnostic->case_reference)
-                : [],
+            'copy_text' => $this->copyExporter->forDiagnostic($diagnostic, $related, $contradictions),
+            'related' => $related,
+            'contradictions' => $contradictions,
         ]);
     }
 

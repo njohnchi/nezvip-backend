@@ -99,8 +99,8 @@ class FormSubmissionController extends Controller
                     'data.scope_description' => 'required|string',
                     'data.expected_architecture_outcome' => 'required|string',
                     'data.known_constraints_requirements' => 'nullable|string',
-                    'data.supporting_documents_links' => 'nullable|string',
-                    'data.diagnostic_reference' => 'nullable|string|max:255|required_if:data.architecture_entry_path,DIAGNOSTIC_LED',
+                    'data.supporting_documents_links' => 'nullable',
+                    'data.diagnostic_reference' => 'nullable|string|max:255',
                     'data.notes' => 'nullable|string',
                     'data.authority_to_submit' => 'required|boolean',
                 ]);
@@ -266,6 +266,52 @@ class FormSubmissionController extends Controller
 
         $data = (array) ($request->input('data', []) ?? []);
 
+        // Laravel's ConvertEmptyStringsToNull middleware normalises an explicit
+        // empty diagnostic reference to null. Recover the submitted empty value
+        // so a standalone request preserves it verbatim in the stored payload.
+        $rawPayload = json_decode($request->getContent(), true);
+        if (
+            is_array($rawPayload)
+            && ($rawPayload['data']['diagnostic_reference'] ?? null) === ''
+            && array_key_exists('diagnostic_reference', $data)
+        ) {
+            $data['diagnostic_reference'] = '';
+        }
+
+        // A diagnostic-led request must carry a reference when the field is
+        // submitted, but an omitted optional field is still accepted.
+        if (
+            $formType === 'venture_architecture_request'
+            && ($data['architecture_entry_path'] ?? null) === 'DIAGNOSTIC_LED'
+            && array_key_exists('diagnostic_reference', $data)
+            && trim((string) $data['diagnostic_reference']) === ''
+        ) {
+            return response()->json([
+                'success' => false,
+                'errors' => [
+                    'data.diagnostic_reference' => [
+                        'A diagnostic reference is required when the entry path is "Following NezVIP Diagnostic".',
+                    ],
+                ],
+            ], 422);
+        }
+
+        if ($formType === 'venture_architecture_request') {
+            $data = array_merge([
+                'organization' => null,
+                'known_constraints_requirements' => null,
+                'supporting_documents_links' => null,
+                'diagnostic_reference' => null,
+                'notes' => null,
+                'authority_to_submit' => false,
+                'authority_to_submit_at' => null,
+            ], $data);
+
+            if (($data['authority_to_submit'] ?? false) === true && empty($data['authority_to_submit_at'])) {
+                $data['authority_to_submit_at'] = now()->toIso8601String();
+            }
+        }
+
         $requestedCaseReference = $this->requestedCaseReference($request, $data);
         $resolvedCaseReference = $this->resolveCaseReference($request, $data);
 
@@ -283,15 +329,41 @@ class FormSubmissionController extends Controller
         $data['diagnostic_authorization'] = $this->diagnosticAuthorizationFor($data);
         $data['processing_delivery_status'] = 'NOT_STARTED';
 
-        $submission = FormSubmission::create([
+        $attributes = [
             'form_type' => $formType,
             'data' => $data,
             'case_reference' => $resolvedCaseReference,
             'operator_assisted' => $this->isOperatorAssisted($request),
-        ]);
+        ];
+
+        if ($formType === 'venture_architecture_request') {
+            $attributes = array_merge($attributes, [
+                'undertaking_name' => $data['undertaking_name'] ?? null,
+                'architecture_entry_path' => $data['architecture_entry_path'] ?? null,
+                'architecture_request_type' => $data['architecture_request_type'] ?? null,
+                'expected_architecture_outcome' => $data['expected_architecture_outcome'] ?? null,
+                'authority_to_submit' => (bool) ($data['authority_to_submit'] ?? false),
+                'authority_to_submit_at' => $data['authority_to_submit_at'] ?? null,
+                'known_constraints_requirements' => $data['known_constraints_requirements'] ?? null,
+                'supporting_documents_links' => $data['supporting_documents_links'] ?? null,
+                'diagnostic_reference' => $data['diagnostic_reference'] ?? null,
+                'request_status' => $data['request_status'],
+                'engagement_authorization' => $data['engagement_authorization'],
+                'diagnostic_authorization' => $data['diagnostic_authorization'],
+                'processing_delivery_status' => $data['processing_delivery_status'],
+            ]);
+        }
+
+        $submission = FormSubmission::create($attributes);
 
         if ($submission->case_reference === null) {
             $submission->update(['case_reference' => $this->caseReferenceService->mint()]);
+        }
+
+        if ($formType === 'venture_architecture_request' && $submission->submission_reference === null) {
+            $submission->update([
+                'submission_reference' => FormSubmission::prefixFor($formType).'-'.str_pad((string) $submission->id, 6, '0', STR_PAD_LEFT),
+            ]);
         }
 
         $reference = $submission->reference;

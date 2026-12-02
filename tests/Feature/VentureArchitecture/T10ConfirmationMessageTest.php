@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Mail;
 
 const CONFIRMATION_MESSAGE = 'Your Venture Architecture request has been received. Your undertaking and request have been recorded. We will contact you if additional information is needed.';
 
-function validArchitecturePayload(array $overrides = []): array
+function validArchitecturePayloadT10(array $overrides = []): array
 {
     return array_merge([
         'full_name' => 'Founder Name',
@@ -31,7 +31,7 @@ it('returns the spec-mandated confirmation message on successful submission', fu
 
     $payload = [
         'form_type' => 'venture_architecture_request',
-        'data' => validArchitecturePayload(),
+        'data' => validArchitecturePayloadT10(),
     ];
 
     // Act

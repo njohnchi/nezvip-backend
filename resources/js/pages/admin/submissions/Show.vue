@@ -25,7 +25,7 @@ interface Submission {
     case_reference: string | null; operator_assisted: boolean;
     admin_notes: string | null; created_at: string; reviewed_at: string | null; reviewer: Reviewer | null;
 }
-interface Props { submission: Submission; related: RelatedRecord[]; contradictions: Contradiction[]; }
+interface Props { submission: Submission; copy_text: string; related: RelatedRecord[]; contradictions: Contradiction[]; }
 const props = defineProps<Props>();
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/dashboard' },
@@ -155,7 +155,7 @@ const generateSubmissionDataText = (): string => {
 };
 
 const copySubmissionData = async () => {
-    const text = generateSubmissionDataText();
+    const text = props.copy_text || generateSubmissionDataText();
     try {
         await navigator.clipboard.writeText(text);
         copied.value = true;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
-import { AlertCircle, ArrowLeft, Trash2 } from 'lucide-vue-next';
+import { ref } from 'vue';
+import { AlertCircle, ArrowLeft, Copy, Trash2 } from 'lucide-vue-next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -111,6 +112,7 @@ interface Contradiction {
 
 interface Props {
     diagnostic: Diagnostic;
+    copy_text: string;
     related: RelatedRecord[];
     contradictions: Contradiction[];
 }
@@ -167,6 +169,20 @@ const formatFieldName = (key: string) =>
         .split('_')
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
+
+const copied = ref(false);
+
+const copySubmissionData = async () => {
+    try {
+        await navigator.clipboard.writeText(props.copy_text);
+        copied.value = true;
+        setTimeout(() => {
+            copied.value = false;
+        }, 2000);
+    } catch {
+        // Clipboard permissions can be unavailable; keep the page usable.
+    }
+};
 </script>
 
 <template>
@@ -198,6 +214,10 @@ const formatFieldName = (key: string) =>
                     <Badge :variant="diagnostic.status === 'approved' ? 'default' : 'secondary'">
                         {{ diagnostic.status }}
                     </Badge>
+                    <Button variant="outline" size="sm" @click="copySubmissionData">
+                        <Copy class="h-4 w-4" />
+                        {{ copied ? 'Copied!' : 'Copy Submission Data' }}
+                    </Button>
                     <Button variant="destructive" size="icon" @click="deleteDiagnostic">
                         <Trash2 class="h-4 w-4" />
                     </Button>

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Mail;
  * @param  array<string, mixed>  $overrides
  * @return array<string, mixed>
  */
-function ventureArchitecturePayload(array $overrides = []): array
+function ventureArchitecturePayloadT08(array $overrides = []): array
 {
     return array_merge([
         'form_type' => 'venture_architecture_request',
@@ -32,7 +32,7 @@ it('does not auto-merge undertakings when two submissions share the same email',
     Mail::fake();
 
     // Arrange: First submission creates a new undertaking with its own case reference.
-    $first = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload())
+    $first = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08())
         ->assertCreated()
         ->assertJsonPath('success', true);
 
@@ -43,8 +43,8 @@ it('does not auto-merge undertakings when two submissions share the same email',
     expect($firstCaseReference)->not->toBe($firstReference);
 
     // Act: Second submission with the same email but a different undertaking.
-    $second = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+    $second = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Beta Venture',
             'architecture_request_type' => 'SPECIFIC_SPECIALIST',
         ]),
@@ -67,8 +67,8 @@ it('does not auto-merge undertakings when two submissions have similar venture n
     Mail::fake();
 
     // Arrange: First submission with a venture name.
-    $first = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+    $first = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Acme Architecture Platform',
         ]),
     ]))->assertCreated();
@@ -76,8 +76,8 @@ it('does not auto-merge undertakings when two submissions have similar venture n
     $firstCaseReference = $first->json('data.case_reference');
 
     // Act: Second submission with a similar (but different) venture name, same email.
-    $second = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+    $second = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Acme Architecture Platform Ltd',
         ]),
     ]))->assertCreated();
@@ -93,8 +93,8 @@ it('does not auto-merge undertakings when two submissions share the same organiz
     Mail::fake();
 
     // Arrange: First submission with an organization.
-    $first = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+    $first = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Alpha Venture',
             'organization' => 'Shared Organization Ltd',
         ]),
@@ -103,8 +103,8 @@ it('does not auto-merge undertakings when two submissions share the same organiz
     $firstCaseReference = $first->json('data.case_reference');
 
     // Act: Second submission with the same organization but a different undertaking.
-    $second = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+    $second = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Beta Venture',
             'organization' => 'Shared Organization Ltd',
         ]),
@@ -121,8 +121,8 @@ it('flags case linkage as UNCONFIRMED when a case reference is supplied without 
     Mail::fake();
 
     // Arrange: Create an existing undertaking to reference.
-    $existing = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+    $existing = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Existing Undertaking',
         ]),
     ]))->assertCreated();
@@ -131,9 +131,9 @@ it('flags case linkage as UNCONFIRMED when a case reference is supplied without 
 
     // Act: A different submission attempts to attach to the existing case reference
     // without providing a valid continuation token.
-    $response = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload([
+    $response = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08([
         'case_reference' => $victimCaseReference,
-        'data' => array_merge(ventureArchitecturePayload()['data'], [
+        'data' => array_merge(ventureArchitecturePayloadT08()['data'], [
             'undertaking_name' => 'Unlinked Undertaking',
             'email' => 'attacker@example.com',
         ]),
@@ -153,7 +153,7 @@ it('does not set case_linkage_status when no case reference is requested', funct
     Mail::fake();
 
     // Arrange & Act: A normal submission with no case_reference supplied.
-    $response = $this->postJson('/api/v1/form-submission', ventureArchitecturePayload())
+    $response = $this->postJson('/api/v1/form-submission', ventureArchitecturePayloadT08())
         ->assertCreated();
 
     // Assert: No UNCONFIRMED flag when no linkage was attempted.

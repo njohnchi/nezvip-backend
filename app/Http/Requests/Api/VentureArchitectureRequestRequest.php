@@ -30,8 +30,8 @@ class VentureArchitectureRequestRequest extends FormRequest
             'data.scope_description' => ['required', 'string'],
             'data.expected_architecture_outcome' => ['required', 'string'],
             'data.known_constraints_requirements' => ['nullable', 'string'],
-            'data.supporting_documents_links' => ['nullable', 'string'],
-            'data.diagnostic_reference' => ['nullable', 'string', 'max:255', 'required_if:data.architecture_entry_path,DIAGNOSTIC_LED'],
+            'data.supporting_documents_links' => ['nullable'],
+            'data.diagnostic_reference' => ['nullable', 'string', 'max:255'],
             'data.notes' => ['nullable', 'string'],
             'data.authority_to_submit' => ['required', 'boolean'],
         ];

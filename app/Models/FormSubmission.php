@@ -19,12 +19,31 @@ class FormSubmission extends Model
         'operator_assisted',
         'reviewed_at',
         'reviewed_by',
+
+        // Venture Architecture columns
+        'undertaking_name',
+        'architecture_entry_path',
+        'architecture_request_type',
+        'expected_architecture_outcome',
+        'authority_to_submit',
+        'authority_to_submit_at',
+        'known_constraints_requirements',
+        'supporting_documents_links',
+        'diagnostic_reference',
+        'submission_reference',
+        'request_status',
+        'engagement_authorization',
+        'diagnostic_authorization',
+        'processing_delivery_status',
     ];
 
     protected $casts = [
         'data' => 'array',
         'operator_assisted' => 'boolean',
         'reviewed_at' => 'datetime',
+        'authority_to_submit' => 'boolean',
+        'authority_to_submit_at' => 'datetime',
+        'supporting_documents_links' => 'array',
     ];
 
     public function reviewer()

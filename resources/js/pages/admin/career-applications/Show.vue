@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { ArrowLeft, ExternalLink, Trash2 } from 'lucide-vue-next';
+import { ref } from 'vue';
+import { ArrowLeft, Copy, ExternalLink, Trash2 } from 'lucide-vue-next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -48,6 +49,7 @@ interface Application {
 
 interface Props {
     application: Application;
+    copy_text: string;
 }
 
 const props = defineProps<Props>();
@@ -92,6 +94,20 @@ const formatDate = (d: string) =>
         hour: '2-digit',
         minute: '2-digit',
     });
+
+const copied = ref(false);
+
+const copySubmissionData = async () => {
+    try {
+        await navigator.clipboard.writeText(props.copy_text);
+        copied.value = true;
+        setTimeout(() => {
+            copied.value = false;
+        }, 2000);
+    } catch {
+        // Clipboard permissions can be unavailable; keep the page usable.
+    }
+};
 </script>
 
 <template>
@@ -112,6 +128,10 @@ const formatDate = (d: string) =>
                 </div>
                 <div class="flex items-center gap-2">
                     <Badge :variant="statusVariant(application.status)">{{ application.status }}</Badge>
+                    <Button variant="outline" size="sm" @click="copySubmissionData">
+                        <Copy class="h-4 w-4" />
+                        {{ copied ? 'Copied!' : 'Copy Submission Data' }}
+                    </Button>
                     <Button variant="destructive" size="icon" @click="deleteApplication">
                         <Trash2 class="h-4 w-4" />
                     </Button>

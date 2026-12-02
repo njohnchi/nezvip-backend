@@ -5,12 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Career;
 use App\Models\CareerApplication;
+use App\Services\SubmissionCopyExporter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Response;
 
 class CareerApplicationController extends Controller
 {
+    public function __construct(
+        public SubmissionCopyExporter $copyExporter,
+    ) {}
+
     public function index(Request $request): Response
     {
         $query = CareerApplication::with(['career', 'reviewer'])->latest();
@@ -48,6 +53,7 @@ class CareerApplicationController extends Controller
 
         return inertia('admin/career-applications/Show', [
             'application' => $careerApplication,
+            'copy_text' => $this->copyExporter->forCareerApplication($careerApplication),
         ]);
     }
 
