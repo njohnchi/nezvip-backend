@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { MoreHorizontal, Pencil, Plus, Trash2, UserPlus } from 'lucide-vue-next';
+import { MoreHorizontal, Pencil, Trash2, UserPlus } from 'lucide-vue-next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -70,16 +70,16 @@ const deleteUser = (userId: number) => {
     <Head title="Users Management" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-4 p-4">
-            <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-4 p-4 sm:p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">Users</h1>
+                    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Users</h1>
                     <p class="text-sm text-muted-foreground">
                         Manage system users and their roles
                     </p>
                 </div>
                 <Link href="/admin/users/create">
-                    <Button>
+                    <Button class="w-full sm:w-auto">
                         <UserPlus class="mr-2 h-4 w-4" />
                         Add User
                     </Button>

@@ -195,7 +195,7 @@ const formatDate = (value: string | null) => {
 
             <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
                 <div class="space-y-6">
-                    <div v-if="summaryCards.length" class="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
+                    <div v-if="summaryCards.length" class="grid grid-cols-2 gap-4 md:grid-cols-2 2xl:grid-cols-4">
                         <Card
                             v-for="[key, summary] in summaryCards"
                             :key="key"
@@ -219,7 +219,7 @@ const formatDate = (value: string | null) => {
                         </Card>
                     </div>
 
-                    <div v-if="highlightCards.length" class="grid gap-4 lg:grid-cols-2 2xl:grid-cols-4">
+                    <div v-if="highlightCards.length" class="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
                         <Card
                             v-for="highlight in highlightCards"
                             :key="highlight.title"
@@ -271,7 +271,7 @@ const formatDate = (value: string | null) => {
                                         </div>
                                     </div>
 
-                                    <div class="grid grid-cols-6 gap-2 text-center text-xs text-muted-foreground">
+                                    <div class="grid grid-cols-3 gap-2 text-center text-xs text-muted-foreground sm:grid-cols-6">
                                         <span v-for="month in analytics.months" :key="month">{{ month }}</span>
                                     </div>
                                 </CardContent>

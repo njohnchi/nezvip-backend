@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
 import { AlertCircle, ArrowLeft, Copy, Trash2 } from 'lucide-vue-next';
+import { ref } from 'vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -183,16 +183,16 @@ const copySubmissionData = async () => {
 <template>
     <Head :title="`Submission: ${getFormTypeLabel(submission.form_type)}`" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-6 p-6">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-4">
+        <div class="flex flex-col gap-6 p-4 sm:p-6">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                <div class="flex items-start gap-4">
                     <Button variant="ghost" size="icon" @click="router.visit('/admin/submissions')"><ArrowLeft class="h-4 w-4" /></Button>
-                    <div>
-                        <h1 class="text-3xl font-bold tracking-tight">{{ getFormTypeLabel(submission.form_type) }}</h1>
+                    <div class="min-w-0">
+                        <h1 class="break-words text-2xl font-bold tracking-tight sm:text-3xl">{{ getFormTypeLabel(submission.form_type) }}</h1>
                         <p class="text-sm text-muted-foreground">Submitted {{ formatDate(submission.created_at) }}</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <Badge>{{ getFormTypeLabel(submission.form_type) }}</Badge>
                     <Badge :variant="submission.status === 'contacted' ? 'default' : 'secondary'">{{ submission.status }}</Badge>
                     <Badge v-if="submission.operator_assisted" variant="outline">Operator-assisted</Badge>

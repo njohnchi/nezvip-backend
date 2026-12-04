@@ -63,13 +63,13 @@ const toggleActive = (value: unknown) => {
     <Head :title="`Edit ${template.name}`" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="space-y-6 p-6">
+        <div class="space-y-6 p-4 sm:p-6">
             <div class="flex items-center gap-4">
                 <Button variant="ghost" size="icon" @click="router.visit('/admin/email-templates')">
                     <ArrowLeft class="h-4 w-4" />
                 </Button>
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">{{ template.name }}</h1>
+                    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ template.name }}</h1>
                     <p class="text-sm text-muted-foreground">{{ template.description }}</p>
                 </div>
             </div>

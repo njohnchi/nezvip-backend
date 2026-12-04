@@ -103,18 +103,18 @@ const formatDate = (d: string) => new Date(d).toLocaleDateString();
     <Head title="Career Applications" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="space-y-6 p-6">
-            <div class="flex items-center justify-between">
+        <div class="space-y-6 p-4 sm:p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 class="text-2xl font-semibold">Career Applications</h1>
+                    <h1 class="text-2xl font-semibold sm:text-3xl">Career Applications</h1>
                     <p class="text-sm text-muted-foreground">Review and manage role applications.</p>
                 </div>
                 <Link href="/admin/careers">
-                    <Button variant="outline">Back to Opportunities</Button>
+                    <Button variant="outline" class="w-full sm:w-auto">Back to Opportunities</Button>
                 </Link>
             </div>
 
-            <div class="grid gap-4 md:grid-cols-4">
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
                 <Card>
                     <CardHeader class="pb-2"><CardTitle class="text-sm">Total</CardTitle></CardHeader>
                     <CardContent class="text-2xl font-semibold">{{ stats.total }}</CardContent>

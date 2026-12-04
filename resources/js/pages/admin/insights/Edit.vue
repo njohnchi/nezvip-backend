@@ -72,9 +72,9 @@ const submit = () => {
     <Head title="Edit Insight" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="space-y-6 p-6">
+        <div class="space-y-6 p-4 sm:p-6">
             <div>
-                <h1 class="text-2xl font-semibold">Edit Insight</h1>
+                <h1 class="text-2xl font-semibold sm:text-3xl">Edit Insight</h1>
                 <p class="text-sm text-muted-foreground">Update premium settings and published visibility.</p>
             </div>
 

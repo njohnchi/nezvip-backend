@@ -59,9 +59,9 @@ const submit = () => {
     <Head title="Edit Career Opportunity" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="space-y-6 p-6">
+        <div class="space-y-6 p-4 sm:p-6">
             <div>
-                <h1 class="text-2xl font-semibold">Edit Career Opportunity</h1>
+                <h1 class="text-2xl font-semibold sm:text-3xl">Edit Career Opportunity</h1>
                 <p class="text-sm text-muted-foreground">Update role details and availability.</p>
             </div>
 

@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
+import { Eye, TrendingUp, Clock, CheckCircle, XCircle } from 'lucide-vue-next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Table,
     TableBody,
@@ -10,10 +12,8 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
-import { Eye, TrendingUp, Clock, CheckCircle, XCircle } from 'lucide-vue-next';
 
 interface Reviewer {
     id: number;
@@ -89,16 +89,16 @@ const formatDate = (dateString: string) => {
     <Head title="Venture Diagnostics" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-6 p-6">
+        <div class="flex flex-col gap-6 p-4 sm:p-6">
             <div>
-                <h1 class="text-3xl font-bold tracking-tight">Venture Diagnostics</h1>
+                <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Venture Diagnostics</h1>
                 <p class="text-sm text-muted-foreground">
                     Review and assess venture diagnostic submissions
                 </p>
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid gap-4 md:grid-cols-5">
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
                 <Card>
                     <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle class="text-sm font-medium">Total</CardTitle>

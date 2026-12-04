@@ -62,7 +62,7 @@ const groupedPermissions = props.permissions.reduce((acc, permission) => {
     <Head title="Create Role" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-4 p-4">
+        <div class="flex flex-col gap-4 p-4 sm:p-6">
             <div class="flex items-center gap-4">
                 <Button
                     variant="ghost"
@@ -72,7 +72,7 @@ const groupedPermissions = props.permissions.reduce((acc, permission) => {
                     <ArrowLeft class="h-4 w-4" />
                 </Button>
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">Create Role</h1>
+                    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Create Role</h1>
                     <p class="text-sm text-muted-foreground">
                         Add a new role to the system
                     </p>

@@ -144,16 +144,16 @@ const getSubmitterEmail = (submission: Submission) => {
     <Head title="Form Submissions" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-6 p-6">
+        <div class="flex flex-col gap-6 p-4 sm:p-6">
             <div>
-                <h1 class="text-3xl font-bold tracking-tight">Form Submissions</h1>
+                <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Form Submissions</h1>
                 <p class="text-sm text-muted-foreground">
                     Review and manage form submissions from your website
                 </p>
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid gap-4 md:grid-cols-5">
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
                 <Card>
                     <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle class="text-sm font-medium">Total</CardTitle>
@@ -211,8 +211,8 @@ const getSubmitterEmail = (submission: Submission) => {
                     <CardTitle>Filters</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <div class="flex gap-4">
-                        <div class="w-64">
+                    <div class="flex flex-col gap-3 sm:flex-row">
+                        <div class="w-full sm:w-64">
                             <Select :model-value="filters.form_type" @update:model-value="filterByType">
                                 <SelectTrigger>
                                     <SelectValue placeholder="All Form Types" />
@@ -230,7 +230,7 @@ const getSubmitterEmail = (submission: Submission) => {
                             </Select>
                         </div>
 
-                        <div class="w-48">
+                        <div class="w-full sm:w-48">
                             <Select :model-value="filters.status" @update:model-value="filterByStatus">
                                 <SelectTrigger>
                                     <SelectValue placeholder="All Statuses" />

@@ -63,16 +63,16 @@ const deleteRole = (roleId: number) => {
     <Head title="Roles Management" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-4 p-4">
-            <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-4 p-4 sm:p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">Roles</h1>
+                    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Roles</h1>
                     <p class="text-sm text-muted-foreground">
                         Manage roles and their permissions
                     </p>
                 </div>
                 <Link href="/admin/roles/create">
-                    <Button>
+                    <Button class="w-full sm:w-auto">
                         <Shield class="mr-2 h-4 w-4" />
                         Add Role
                     </Button>

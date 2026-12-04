@@ -39,7 +39,7 @@ interface Props {
     };
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Dashboard', href: '/dashboard' },
@@ -58,14 +58,14 @@ const formatDate = (date: string | null) => (date ? new Date(date).toLocaleDateS
     <Head title="Insights" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="space-y-6 p-6">
-            <div class="flex items-center justify-between">
+        <div class="space-y-6 p-4 sm:p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 class="text-2xl font-semibold">Insights</h1>
+                    <h1 class="text-2xl font-semibold sm:text-3xl">Insights</h1>
                     <p class="text-sm text-muted-foreground">Manage blog and premium insight content.</p>
                 </div>
                 <Link href="/admin/insights/create">
-                    <Button>
+                    <Button class="w-full sm:w-auto">
                         <Plus class="mr-2 h-4 w-4" />
                         New Insight
                     </Button>

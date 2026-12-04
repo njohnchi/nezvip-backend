@@ -54,7 +54,7 @@ const handleSubmit = () => {
     <Head title="Create User" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-4 p-4">
+        <div class="flex flex-col gap-4 p-4 sm:p-6">
             <div class="flex items-center gap-4">
                 <Button
                     variant="ghost"
@@ -64,7 +64,7 @@ const handleSubmit = () => {
                     <ArrowLeft class="h-4 w-4" />
                 </Button>
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">Create User</h1>
+                    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Create User</h1>
                     <p class="text-sm text-muted-foreground">
                         Add a new user to the system
                     </p>

@@ -55,9 +55,9 @@ const formatDate = (dateString: string) => {
     <Head title="Email Templates" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="space-y-6 p-6">
+        <div class="space-y-6 p-4 sm:p-6">
             <div>
-                <h1 class="text-3xl font-bold tracking-tight">Email Templates</h1>
+                <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Email Templates</h1>
                 <p class="text-sm text-muted-foreground">
                     Manage acknowledgement email subjects, content, and activation status.
                 </p>
