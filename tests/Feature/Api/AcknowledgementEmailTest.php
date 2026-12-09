@@ -85,4 +85,3 @@ it('does not send form acknowledgement when the template is inactive', function 
 
     Mail::assertNothingSent();
 });
-

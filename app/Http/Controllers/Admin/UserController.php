@@ -69,7 +69,7 @@ class UserController extends Controller
     public function edit(User $user)
     {
         // Prevent editing users with Super Admin role (unless you are Super Admin)
-        if ($user->hasRole('Super Admin') && !auth()->user()->hasRole('Super Admin')) {
+        if ($user->hasRole('Super Admin') && ! auth()->user()->hasRole('Super Admin')) {
             abort(403, 'You cannot edit Super Admin users.');
         }
 
@@ -88,7 +88,7 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         // Prevent updating users with Super Admin role (unless you are Super Admin)
-        if ($user->hasRole('Super Admin') && !auth()->user()->hasRole('Super Admin')) {
+        if ($user->hasRole('Super Admin') && ! auth()->user()->hasRole('Super Admin')) {
             abort(403, 'You cannot edit Super Admin users.');
         }
 

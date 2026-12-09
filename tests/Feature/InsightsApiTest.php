@@ -72,4 +72,3 @@ it('returns full content for non-premium insight for guests', function () {
         ->assertJsonPath('data.is_locked', false)
         ->assertJsonPath('data.content', 'Public full content.');
 });
-
