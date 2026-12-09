@@ -449,7 +449,7 @@ class FormSubmissionController extends Controller
 
     /**
      * Confirm the supplied continuation token verifies ownership of the case
-     * for the submitted email address.
+     * for the submitted email address AND that the undertaking/venture identity matches.
      *
      * @param  array<string, mixed>  $data
      */
@@ -468,8 +468,98 @@ class FormSubmissionController extends Controller
             return false;
         }
 
-        return collect($this->caseDiscoveryService->forEmail($verification->email))
-            ->contains(fn (array $case) => $case['case_reference'] === $caseReference);
+        $cases = $this->caseDiscoveryService->forEmail($verification->email);
+        $targetCase = collect($cases)->firstWhere('case_reference', $caseReference);
+
+        if (! $targetCase) {
+            return false;
+        }
+
+        // Verify the undertaking/venture identity matches the existing case.
+        // Each distinct venture must have its own unique case reference.
+        $formType = (string) $request->input('form_type', '');
+        $submittedVentureName = $this->extractVentureName($data, $formType);
+        $existingVentureNames = $this->extractVentureNamesFromCase($targetCase);
+
+        // If the submitted venture name is null, we can't verify - allow linkage
+        // (this handles cases where the form type doesn't have a venture name field)
+        if ($submittedVentureName === null) {
+            return true;
+        }
+
+        // If there are no existing venture names for this case, allow linkage
+        // (this handles the first submission for a case that didn't have a venture name)
+        if (empty($existingVentureNames)) {
+            return true;
+        }
+
+        // Otherwise, require the venture name to match an existing one
+        if (! $this->ventureNamesMatch($submittedVentureName, $existingVentureNames)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Extract the venture/undertaking name from submission data based on form type.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function extractVentureName(array $data, string $formType): ?string
+    {
+        // Venture Architecture Request uses 'undertaking_name'
+        if ($formType === 'venture_architecture_request') {
+            $name = $data['undertaking_name'] ?? $data['data']['undertaking_name'] ?? null;
+
+            return $name ? trim((string) $name) : null;
+        }
+
+        // Other venture forms use 'venture_name'
+        $name = $data['venture_name'] ?? $data['data']['venture_name'] ?? null;
+
+        return $name ? trim((string) $name) : null;
+    }
+
+    /**
+     * Extract all venture/undertaking names from a case's services.
+     *
+     * @param  array<string, mixed>  $case
+     * @return array<int, string>
+     */
+    private function extractVentureNamesFromCase(array $case): array
+    {
+        $names = [];
+
+        foreach ($case['services'] ?? [] as $service) {
+            // The display_name is derived from venture_name/undertaking_name
+            if (! empty($case['display_name'])) {
+                $names[] = $case['display_name'];
+            }
+        }
+
+        // Also check individual service references for venture names
+        // This is a fallback - the display_name should capture it
+        return array_unique(array_filter($names, fn ($n) => $n !== ''));
+    }
+
+    /**
+     * Check if the submitted venture name matches any existing venture name for the case.
+     * Uses case-insensitive comparison with whitespace normalization.
+     */
+    private function ventureNamesMatch(string $submitted, array $existing): bool
+    {
+        $normalizedSubmitted = strtolower(preg_replace('/\s+/', ' ', trim($submitted)));
+
+        foreach ($existing as $existingName) {
+            $normalizedExisting = strtolower(preg_replace('/\s+/', ' ', trim($existingName)));
+
+            if ($normalizedSubmitted === $normalizedExisting) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function diagnosticAuthorizationFor(array $data): string

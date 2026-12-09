@@ -186,7 +186,9 @@ class CaseDiscoveryService
             return $current;
         }
 
-        foreach (['venture_name', 'institution_name', 'company_name', 'organization_name', 'organization'] as $key) {
+        // undertaking_name is used by venture_architecture_request forms
+        // venture_name is used by other venture forms and diagnostics
+        foreach (['undertaking_name', 'venture_name', 'institution_name', 'company_name', 'organization_name', 'organization'] as $key) {
             $value = $data[$key] ?? null;
 
             if (is_string($value) && trim($value) !== '') {
